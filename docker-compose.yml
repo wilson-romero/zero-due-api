@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: zero-due-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: zero_due
+      POSTGRES_USER: zero_due
+      POSTGRES_PASSWORD: zero_due
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
